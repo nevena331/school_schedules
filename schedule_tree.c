@@ -39,3 +39,30 @@ node_t* add_subject_to_one_schedule(node_t* current_schedule_node, subject_t* su
     free(schedeules_to_add);
     return current_schedule_node;
 }
+
+static void remove_excess_child(node_t* root, int i){
+    for(; i < root->num_of_children - 1; i++){
+        root->children[i] = root->children[i + 1];
+    }
+    root->num_of_children--;
+    root->children = realloc(root->children, root->num_of_children * sizeof(node_t*));
+}
+
+node_t* add_subject(node_t* root, subject_t* subject){
+    if(root->num_of_children == 0){
+        root = add_subject_to_one_schedule(root, subject); 
+    }else{
+        for(int i = 0; i < root->num_of_children; i++){
+            root->children[i] = add_subject(root->children[i], subject);
+            if(root->children[i] == NULL){
+                remove_excess_child(root, i);
+                i--;
+            }
+        }
+        if(root->num_of_children == 0){
+            free_node(root);
+            root = NULL;
+        }
+    }
+    return root;
+}

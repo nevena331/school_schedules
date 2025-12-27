@@ -11,3 +11,4 @@ typedef struct node{
 
 node_t* create_root();
 node_t* add_subject_to_one_schedule(node_t* current_schedule_node, subject_t* subject);
+node_t* add_subject(node_t* root, subject_t* subject);

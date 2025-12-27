@@ -50,7 +50,7 @@ subject_t** create_default_subjects(){
     subjects[1] = pe;
 
     constraints[0] = NOT_FIRST;
-    constraints[1] = NOT_LAST;
+    constraints[1] = NONE;
     subject_t* literature = create_subject("literature", "patrick", 2, constraints);
     subjects[2] = literature;
 
