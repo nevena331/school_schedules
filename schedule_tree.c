@@ -66,3 +66,13 @@ node_t* add_subject(node_t* root, subject_t* subject){
     }
     return root;
 }
+
+void print_tree(node_t* root){
+    if(root == NULL){
+        return;
+    }
+    print_schedule(root->schedule);
+    for(int i = 0; i < root->num_of_children; i++){
+        print_tree(root->children[i]);
+    }
+}
