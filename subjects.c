@@ -37,3 +37,33 @@ void print_subject(subject_t* subject){
     }
     printf("\n");
 }
+
+subject_t** create_default_subjects(){
+    subject_t** subjects = malloc(4* sizeof(subject_t*));
+
+    constraints_t constraints[2] = {NONE, NONE};
+    subject_t* math = create_subject("math", "smith", 2, constraints);
+    subjects[0] = math;
+
+    constraints[0] = FIRST;
+    subject_t* pe = create_subject("PE", "peev", 3, constraints);
+    subjects[1] = pe;
+
+    constraints[0] = NOT_FIRST;
+    constraints[1] = NOT_LAST;
+    subject_t* literature = create_subject("literature", "patrick", 2, constraints);
+    subjects[2] = literature;
+
+
+    constraints[0] = LAST;
+    constraints[1] = NONE;
+    subject_t* english = create_subject("english", "perunika", 1, constraints);
+    subjects[3] = english;
+
+    print_subject(subjects[0]);
+    print_subject(subjects[1]);
+    print_subject(subjects[2]);
+    print_subject(subjects[3]);
+
+    return subjects;
+}

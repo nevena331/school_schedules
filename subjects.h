@@ -29,3 +29,5 @@ typedef struct{
 
 subject_t* create_subject(char* title, char* teacher, int length, constraints_t* constraints);
 void print_subject(subject_t* subject);
+
+subject_t** create_default_subjects();
