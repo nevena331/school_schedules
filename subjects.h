@@ -2,7 +2,8 @@
 
 #define MAX_SUBJECT_TITLE_LENGTH 14
 #define MAX_TEACHER_NAME_LENGTH 23
-
+#include <stdio.h>
+#include <stdlib.h>
 
 #define CHECK_ALLOC(PTR)                  \
 if (PTR == NULL)                          \
@@ -12,7 +13,8 @@ if (PTR == NULL)                          \
 }
 
 typedef enum{
-    FIRST = 1, 
+    NONE = 0,
+    FIRST, 
     LAST, 
     NOT_FIRST, 
     NOT_LAST
@@ -26,3 +28,4 @@ typedef struct{
 }subject_t;
 
 subject_t* create_subject(char* title, char* teacher, int length, constraints_t* constraints);
+void print_subject(subject_t* subject);
