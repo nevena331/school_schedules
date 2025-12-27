@@ -11,3 +11,4 @@ day_scheudule_t** create_schedules(day_scheudule_t* root_schedule, subject_t* su
 day_scheudule_t* create_empty_schedule();
 
 void print_schedule(day_scheudule_t* schedule);
+void free_schedule(day_scheudule_t* schedule);

@@ -50,6 +50,7 @@ static int check_constraints(day_scheudule_t* schedule, subject_t* subject){
 
 day_scheudule_t** create_schedules(day_scheudule_t* root_schedule, subject_t* subject){
     day_scheudule_t** schedules = calloc(8, sizeof(day_scheudule_t*));
+    CHECK_ALLOC(schedules);
     for(int i = 0; i < 8; i++){
         schedules[i] = NULL;
     }
@@ -101,4 +102,8 @@ void print_schedule(day_scheudule_t* schedule){
     }
     printf("\n");
     return;
+}
+
+void free_schedule(day_scheudule_t* schedule){
+    free(schedule);
 }

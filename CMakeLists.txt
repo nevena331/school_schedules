@@ -11,6 +11,7 @@ add_executable(school_schedules
     school_schedules.c
     day_schedule.c
     subjects.c
+    schedule_tree.c
 )
 
 # Set the directories that should be included in the build command for this target
